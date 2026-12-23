@@ -61,13 +61,13 @@ itself under a highlighter stroke.
 
 ## Quality
 
-Lighthouse 12 against [nicolasamorosi.com](https://nicolasamorosi.com), home and case studies,
-in both languages:
+Lighthouse 13 against [nicolasamorosi.com](https://nicolasamorosi.com), home and case studies
+in English and Spanish, median of the runs (December 2026):
 
 | | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
 | Desktop | 100 | 100 | 100 | 100 |
-| Mobile (simulated 4G) | 96 | 100 | 100 | 100 |
+| Mobile (simulated 4G) | 97 | 100 | 100 | 100 |
 
 Every text/background pair passes WCAG AA (body text ≥ 6.5:1). Keyboard reachable with
 visible focus and a skip link; layouts hold from 320 px. Per-page metadata with hreflang,
