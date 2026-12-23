@@ -64,25 +64,25 @@ export const roles: Role[] = [
     points: {
       en: [
         "Led a team of three developers, plus two rotating, building the HR and admin platform of the Italian Adventist Church Union.",
-        "Built the radio station’s absence and on-air substitution system, and worked on the video playlists for its Raspberry Pi screens.",
+        "Built the radio station’s absence and on-air substitution system, and the video player for its Raspberry Pi screens.",
         "Ran production: Docker deploys on AWS EC2, CI/CD with GitHub Actions, encrypted database backups to S3 with 60-day retention.",
         "Started Libretto, which I continued as a freelancer.",
       ],
       es: [
         "Lideré un equipo de tres desarrolladores, más dos rotativos, en la plataforma de RR. HH. y administración de la Unión Italiana de Iglesias Adventistas.",
-        "Construí el sistema de ausencias y reemplazos al aire de la radio, y trabajé en las playlists de video para sus pantallas con Raspberry Pi.",
+        "Construí el sistema de ausencias y reemplazos al aire de la radio, y el reproductor de video para sus pantallas con Raspberry Pi.",
         "Operé producción: deploys con Docker en AWS EC2, CI/CD con GitHub Actions, backups cifrados de bases de datos en S3 con retención de 60 días.",
         "Arranqué Libretto, que continué como freelance.",
       ],
       it: [
         "Ho guidato un team di tre sviluppatori, più due a rotazione, nella realizzazione della piattaforma HR e amministrativa dell’Unione Italiana delle Chiese Cristiane Avventiste del 7° Giorno.",
-        "Ho realizzato il sistema per le assenze e le sostituzioni in onda della radio, e ho lavorato alle playlist video per i suoi schermi con Raspberry Pi.",
+        "Ho realizzato il sistema per le assenze e le sostituzioni in onda della radio, e il player video per i suoi schermi con Raspberry Pi.",
         "Ho gestito la produzione: deploy Docker su AWS EC2, CI/CD con GitHub Actions, backup cifrati dei database su S3 con conservazione di 60 giorni.",
         "Ho avviato Libretto, che ho poi proseguito come freelance.",
       ],
       pt: [
         "Liderei uma equipe de três desenvolvedores, mais dois em rodízio, na construção da plataforma de RH e administração da União Italiana das Igrejas Adventistas.",
-        "Construí o sistema de ausências e substituições no ar da rádio, e trabalhei nas playlists de vídeo para as suas telas com Raspberry Pi.",
+        "Construí o sistema de ausências e substituições no ar da rádio, e o player de vídeo para as suas telas com Raspberry Pi.",
         "Operei a produção: deploys com Docker no EC2 da AWS, CI/CD com GitHub Actions, backups criptografados de bancos de dados no S3 com retenção de 60 dias.",
         "Comecei o Libretto, que continuei como freelancer.",
       ],
@@ -96,19 +96,19 @@ export const roles: Role[] = [
     points: {
       en: [
         "Management system for a dental laboratory: co-developed the 2023 version and led its 2026 migration to Next.js.",
-        "A real-estate visit-scheduling SaaS: embeddable booking widget, WordPress plugin, Stripe subscriptions.",
+        "A real-estate visit-scheduling SaaS, co-built with a partner in 2025: embeddable booking widget, WordPress plugin, Stripe subscriptions.",
       ],
       es: [
         "Sistema de gestión para un laboratorio dental: codesarrollé la versión de 2023 y lideré su migración a Next.js en 2026.",
-        "Un SaaS de agenda de visitas inmobiliarias: widget de reservas embebible, plugin de WordPress, suscripciones con Stripe.",
+        "Un SaaS de agenda de visitas inmobiliarias, hecho con un socio en 2025: widget de reservas embebible, plugin de WordPress, suscripciones con Stripe.",
       ],
       it: [
         "Gestionale per un laboratorio odontotecnico: ho collaborato allo sviluppo della versione del 2023 e guidato la sua migrazione a Next.js nel 2026.",
-        "Un SaaS per la pianificazione di visite immobiliari: widget di prenotazione incorporabile, plugin WordPress, abbonamenti Stripe.",
+        "Un SaaS per la pianificazione di visite immobiliari, realizzato con un socio nel 2025: widget di prenotazione incorporabile, plugin WordPress, abbonamenti Stripe.",
       ],
       pt: [
         "Sistema de gestão para um laboratório de prótese dentária: codesenvolvi a versão de 2023 e liderei sua migração para Next.js em 2026.",
-        "Um SaaS de agendamento de visitas a imóveis: widget de reservas incorporável, plugin de WordPress, assinaturas com Stripe.",
+        "Um SaaS de agendamento de visitas a imóveis, feito com um sócio em 2025: widget de reservas incorporável, plugin de WordPress, assinaturas com Stripe.",
       ],
     },
   },
