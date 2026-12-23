@@ -36,18 +36,18 @@ export function ClockPlate() {
 
   return (
     <Plate label="UTC−3" title={t("title")} note={t("note")}>
-      <div className="relative space-y-3">
+      <div className="relative space-y-6">
         {cities.map((city) => {
           const time = date ? localTime(date, city.timeZone) : null;
           const start = time ? time.hours - WINDOW / 2 : 0;
           const first = Math.floor(start);
           return (
             <div key={city.key}>
-              <div className="flex items-baseline justify-between text-xs">
+              <div className="flex items-baseline justify-between text-sm">
                 <span>{t(city.key)}</span>
                 <span className="font-mono tabular-nums">{time?.label ?? "--:--"}</span>
               </div>
-              <div className="relative mt-1 h-4 overflow-hidden rounded-[2px] border border-plan-line/30">
+              <div className="relative mt-1.5 h-5 overflow-hidden rounded-[2px] border border-plan-line/30">
                 {time
                   ? Array.from({ length: WINDOW + 2 }, (_, i) => {
                       const hour = first + i;
@@ -59,8 +59,8 @@ export function ClockPlate() {
                           className={`absolute inset-y-0 border-l border-plan-line/15 ${day ? "bg-plan-line/20" : ""}`}
                           style={{ left: `${((hour - start) / WINDOW) * 100}%`, width: `${100 / WINDOW}%` }}
                         >
-                          {local % 3 === 0 ? (
-                            <span className="absolute top-0 left-0.5 font-mono text-[9px] leading-4 text-plan-line/70">
+                          {local % 3 === 0 && i > 0 && i < WINDOW && Math.abs(hour + 0.5 - time.hours) > 1 ? (
+                            <span className="absolute top-0 left-0.5 font-mono text-xs leading-5 text-plan-line">
                               {String(local).padStart(2, "0")}
                             </span>
                           ) : null}

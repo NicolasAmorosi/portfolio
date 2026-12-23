@@ -10,3 +10,5 @@ export function alternatesFor(locale: Locale, href: string): Metadata["alternate
     languages: { ...languages, "x-default": getPathname({ locale: routing.defaultLocale, href }) },
   };
 }
+
+export const ogLocales = { en: "en_US", es: "es_AR", it: "it_IT", pt: "pt_BR" } as const;

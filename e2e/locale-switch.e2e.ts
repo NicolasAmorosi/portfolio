@@ -2,13 +2,14 @@ import { expect, test, type Page } from "@playwright/test";
 
 type Anchor = { path: number[]; top: number };
 
-// Same addressing as LocaleSwitch: the element under the header, 60% across,
+// Same addressing as LocaleSwitch: the element under the header, mid-column,
 // as a child-index path from <main>, plus its offset in the viewport.
 function anchorUnderHeader(page: Page): Promise<Anchor> {
   return page.evaluate(() => {
     const main = document.getElementById("main")!;
     const headerBottom = document.querySelector("body > header")!.getBoundingClientRect().bottom;
-    const hit = document.elementFromPoint(innerWidth * 0.6, headerBottom + 8)!;
+    const column = main.querySelector(".column")!.getBoundingClientRect();
+    const hit = document.elementFromPoint(column.left + column.width / 2, headerBottom + 8)!;
     const path: number[] = [];
     for (let node = hit; node !== main; node = node.parentElement!) {
       path.unshift(Array.prototype.indexOf.call(node.parentElement!.children, node));

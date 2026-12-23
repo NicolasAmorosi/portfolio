@@ -37,6 +37,9 @@
   --text-md--line-height: 1.45;
   --text-xl: 2.25rem;
   --text-xl--line-height: 1.1;
+  /* The name on the home page, on two lines. */
+  --text-2xl: clamp(2.5rem, 2rem + 3vw, 3.5rem);
+  --text-2xl--line-height: 1;
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -89,6 +92,10 @@
     border-radius: 2px;
   }
 
+  button {
+    cursor: pointer;
+  }
+
   h1,
   h2,
   h3 {
@@ -107,7 +114,7 @@
 @utility shell {
   margin-inline: auto;
   width: 100%;
-  max-width: 82rem;
+  max-width: 88rem;
   padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
@@ -137,7 +144,8 @@
     color 160ms,
     text-decoration-color 160ms;
 
-  &:hover {
+  &:hover,
+  &[data-on] {
     background-position: 0 0;
     color: var(--color-mark-ink);
     text-decoration-color: transparent;
@@ -189,7 +197,7 @@
   body:has(#intro) .header-name:not(:focus-visible) {
     animation: header-name linear both;
     animation-timeline: scroll(root);
-    animation-range: 5rem 8rem;
+    animation-range: 9rem 12rem;
   }
 }
 
@@ -218,6 +226,10 @@
  * mojibake; the client steps data-phase: flag → fixed → done.
  * Without JS (noscript) or with reduced motion, the fixed name shows at once.
  */
+/* Drawn, so the heading's text is only ever the right name. */
+.decode .decode-broken::before {
+  content: "Ã¡";
+}
 .decode .decode-fixed {
   display: none;
 }
@@ -240,7 +252,7 @@
 .decode .glyph::before {
   content: "";
   position: absolute;
-  inset: 18% -0.04em 6%;
+  inset: -2% -0.04em 6%;
   z-index: -1;
   background: var(--color-mark);
   transform: scaleX(0);
@@ -290,7 +302,7 @@
  * scroll in components/ui/scroll-spy), the plate on the right shows the thing
  * you're reading about.
  */
-.plate-grid {
+@utility plate-grid {
   background-color: var(--color-plan);
   background-image:
     linear-gradient(color-mix(in oklab, var(--color-plan-line) 9%, transparent) 1px, transparent 1px),
@@ -299,20 +311,40 @@
   background-position: -1px -1px;
 }
 
+/* Sheets share one size: the new one fades in on top while the old one stays
+   whole under it, so the page never shows through halfway. */
 .slide {
   opacity: 0;
   visibility: hidden;
-  translate: 0 0.75rem;
   transition:
-    opacity 280ms var(--ease-out-quart),
-    translate 380ms var(--ease-out-quart),
-    visibility 0s 380ms;
+    opacity 0s 260ms,
+    visibility 0s 260ms;
 }
 .slide[data-on] {
+  z-index: 1;
   opacity: 1;
   visibility: visible;
-  translate: 0 0;
-  transition-delay: 80ms, 80ms, 0s;
+  transition: opacity 240ms var(--ease-out-quart);
+}
+
+/* A click on the rail lands where the eye reads (scroll-spy's reading line). */
+@media (width >= 80rem) {
+  [data-spy] {
+    scroll-margin-top: calc(34vh - 4.5rem);
+  }
+}
+
+/* The part of a system drawing that the text is talking about. */
+.part {
+  transition:
+    background-color 240ms,
+    border-color 240ms,
+    color 240ms;
+}
+.part[data-lit] {
+  border-color: var(--color-mark);
+  background-color: var(--color-mark);
+  color: var(--color-mark-ink);
 }
 
 /* Lines plot themselves when their plate comes in (pathLength="1" on each). */
@@ -322,17 +354,13 @@
     animation: draw 1100ms var(--ease-out-quart) both;
   }
   .slide[data-on] .fill-in {
-    animation: fill-in 500ms 450ms both;
-  }
-  .slide[data-on] .grow-x {
-    transform-origin: 0 50%;
-    animation: grow-x 700ms 150ms var(--ease-out-quart) both;
+    animation: fill-in 360ms 120ms both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .slide {
+  .slide,
+  .slide[data-on] {
     transition: none;
-    translate: none;
   }
 }
 @keyframes draw {
@@ -348,9 +376,30 @@
     opacity: 0;
   }
 }
-@keyframes grow-x {
-  from {
-    transform: scaleX(0);
+
+/*
+ * Changing page: the project's title travels from the list to its own page and
+ * back; everything else crosses over in place. The header doesn't take part.
+ */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(*) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-out-quart);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+::view-transition-group(site-header) {
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

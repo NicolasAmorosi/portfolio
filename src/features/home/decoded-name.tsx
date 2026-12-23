@@ -44,10 +44,11 @@ export function DecodedName({ name }: { name: string }) {
       <span className="decode" data-phase={phase} aria-hidden="true">
         Nicol
         <span className="glyph">
-          <span className="decode-broken">Ã¡</span>
+          <span className="decode-broken" />
           <span className="decode-fixed">á</span>
         </span>
-        s Amorosi
+        s<br />
+        Amorosi
       </span>
       <noscript>
         <style>{".decode .decode-broken{display:none}.decode .decode-fixed{display:inline}"}</style>

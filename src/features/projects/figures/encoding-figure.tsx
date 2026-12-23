@@ -82,7 +82,7 @@ export function EncodingFigure() {
           const silent = replacements === 0 && [...text].some(isC1Control);
           const ok = replacements === 0 && !silent;
           return (
-            <li key={codec} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[11rem_auto_1fr] sm:items-baseline">
+            <li key={codec} className="grid min-h-[8.75rem] content-start gap-x-6 gap-y-1 py-4 sm:min-h-[5.5rem] sm:grid-cols-[10rem_7.5rem_1fr] sm:items-baseline">
               <p className="text-sm text-ink-2">{t("as", { codec })}</p>
               <p className="text-[1.75rem] leading-tight font-semibold whitespace-nowrap" aria-live="polite">
                 {[...text].map((char, i) =>
