@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // Checks every page before the link goes out: nothing wider than the screen
-// (the mobile project runs at 375px) and a preview image for when it's shared.
+// (the mobile and narrow projects run at 375 and 320px) and a preview image for when it's shared.
 const slugs = ["libretto", "legacy-migration", "himnova-live", "hr-platform", "university-systems"];
 const prefixes = ["", "/es", "/it", "/pt"];
 const paths = prefixes.flatMap((prefix) => [prefix || "/", ...slugs.map((slug) => `${prefix}/projects/${slug}`)]);

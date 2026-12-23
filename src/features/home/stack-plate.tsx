@@ -14,13 +14,13 @@ export async function StackPlate() {
 
   return (
     <Plate label="stack" title={t("title")} note={t("note")}>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-1.5">
+      <div className="grid flex-1 grid-cols-[minmax(0,1fr)_auto_auto] gap-1.5">
         {layers.map((area, i) => {
           const group = find(area);
           return (
-            <div key={area} className="fill-in rounded-[3px] border border-plan-line/50 px-2.5 py-1.5" style={{ gridRow: i + 1, gridColumn: 1 }}>
-              <p className="text-xs font-semibold">{group?.area[locale]}</p>
-              <p className="font-mono text-[10px] leading-tight text-plan-line/75">{group?.items.slice(0, 3).join(" · ")}</p>
+            <div key={area} className="fill-in rounded-[3px] border border-plan-line/50 px-3 py-3" style={{ gridRow: i + 1, gridColumn: 1 }}>
+              <p className="text-sm font-semibold">{group?.area[locale]}</p>
+              <p className="mt-0.5 text-xs leading-snug text-plan-line/75">{group?.items.slice(0, 4).join(", ")}</p>
             </div>
           );
         })}

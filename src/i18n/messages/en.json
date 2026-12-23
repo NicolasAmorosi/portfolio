@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Nicolás Amorosi, full-stack software engineer",
-    "description": "Full-stack software engineer (TypeScript, Next.js, NestJS, PostgreSQL). I build and modernize business systems end to end, from the legacy database to production. Remote from Argentina; English, Spanish, Italian.",
+    "description": "Full-stack software engineer in Argentina, working remotely. TypeScript, Next.js, NestJS, MySQL and PostgreSQL. Author of Libretto, an academic records system in production in Florence.",
     "jobTitle": "Full-stack software engineer"
   },
   "nav": {
@@ -19,17 +19,20 @@
     "present": "present"
   },
   "hero": {
+    "photo": "Portrait of Nicolás Amorosi",
     "role": "Full-stack software engineer, remote from Entre Ríos, Argentina",
-    "now": "I build the software organizations run on, from the legacy database to production. Right now that means <libretto>Libretto</libretto>, the academic records system of a theological faculty in Florence, and <payables>the rewrite of a university’s accounts-payable system</payables> out of Progress 4GL.",
-    "before": "Before that I led the team behind the <hr>HR and admin platform</hr> of the Italian Adventist Church Union, in Rome. I also build <himnova>Himnova Live</himnova>, open-source projection software for churches.",
-    "status": "Open to a full-time remote role, or to contract work. I work in English, Spanish and Italian.",
+    "now": "I build internal systems for organizations, mostly in TypeScript, and move their old data into them. My main project is <libretto>Libretto</libretto>, the academic records system of a theological faculty in Florence. In October 2026 it replaced an application that had been growing for twenty years.",
+    "also": "I also work part-time at Universidad Adventista del Plata, on a research-protocol platform and on <payables>an accounts-payable system that has to leave Progress 4GL</payables>.",
+    "before": "Until August 2026 I worked in Rome, where I led the development of the <hr>HR and admin platform</hr> of the Italian Adventist Church Union. In my own time I build <himnova>Himnova Live</himnova>, open-source projection software for churches.",
+    "status": "I’m open to a full-time remote role or to contract work. I work in English, Spanish and Italian, and I’m an Italian citizen.",
     "cv": "CV (PDF)",
-    "note": "Old databases spell my name <bytes>NicolÃ¡s</bytes>. Getting it right, twenty years of records at a time, is part of the job: <fix>this is how I fixed it for a faculty in Florence</fix>."
+    "note": "<bytes>NicolÃ¡s</bytes> is what my name looks like when UTF-8 text is read as Windows-1252. Mixed encodings were also a large part of <fix>moving the faculty’s old database into Libretto</fix>."
   },
   "work": {
     "title": "Selected work",
-    "note": "Client code is private, so the case studies show problems, decisions and outcomes instead of code. The exception is Himnova Live, which is open source. I’m happy to walk through any of it in an interview.",
-    "otherTitle": "Also built"
+    "note": "Client code is private, so these pages describe the work without showing it. Himnova Live is open source. I can go through any of it in an interview.",
+    "otherTitle": "Also built",
+    "otherNote": "Smaller systems, some of them still running. The dashed line is today."
   },
   "experience": {
     "title": "Experience",
@@ -45,8 +48,8 @@
   "about": {
     "title": "About",
     "p1": "I studied at Universidad Adventista del Plata (Systems Analyst in 2022, Systems Engineer in 2024) and wrote my first production code there, upgrading the university’s Rails applications.",
-    "p2": "In 2025 I moved to Rome to run IT and development at HopeMedia Italia, the media centre of the Italian Adventist Church Union. Since August 2026 I work remotely from Entre Ríos, Argentina, for clients in Italy and Argentina. I’m an Italian citizen.",
-    "p3": "Off the clock I fly FPV drones and keep a repair log for each one, go running, self-host a home server, and I’m building an ESP32 rack that waters balcony plants on its own.",
+    "p2": "In 2025 I moved to Rome to run IT and development at HopeMedia Italia, the media center of the Italian Adventist Church Union. Since August 2026 I have worked remotely from Entre Ríos, Argentina, for organizations in Italy and Argentina.",
+    "p3": "Outside work I fly FPV drones and repair them, go running and keep a home server. I’m also building an ESP32 rack to water the plants on a balcony.",
     "languages": "Languages"
   },
   "contact": {
@@ -55,7 +58,7 @@
     "copy": "Copy email",
     "copied": "Copied",
     "cv": "CV (PDF)",
-    "hours": "Entre Ríos runs on UTC−3 all year, so my working day overlaps the European afternoon and the whole US East Coast day."
+    "hours": "Entre Ríos is on UTC−3 all year: one or two hours ahead of New York, four or five behind Rome."
   },
   "case": {
     "back": "All work",
@@ -94,7 +97,7 @@
       "fffd": "{count, plural, one {# replacement character. The gate refuses to write.} other {# replacement characters. The gate refuses to write.}}",
       "silent": "No replacement characters, but a character is gone",
       "invisible": "Invisible control character {code}",
-      "caption": "The same bytes through three decoders. UTF-8 fails loudly, latin1 fails silently, Windows-1252 gets it right."
+      "caption": "The same bytes through three decoders. UTF-8 shows an error, latin1 drops the apostrophe unnoticed and Windows-1252 reads it correctly."
     },
     "approval": {
       "caption": "Built at submission time by walking up the hierarchy. Each step keeps a snapshot of its approver, so a reorganization never rewrites past approvals.",
@@ -108,7 +111,7 @@
       "effectNote": "Approved absences become entries in the monthly report"
     },
     "archaeology": {
-      "caption": "From opaque sources to a map, then to a new database, without ever touching production.",
+      "caption": "How the old code and schema become a new database. Nothing runs against production.",
       "read": "Read",
       "move": "Move",
       "history": "RCS history",
@@ -132,10 +135,10 @@
       "main": "Main process",
       "mainNote": "Owns state and SQLite; replays the last output",
       "screen": "Projection window",
-      "screenNote": "A pure function of the last output",
+      "screenNote": "Shows the last output it received",
       "ipc": "Typed IPC contract",
       "pipeline": "Slides pipeline",
-      "drawn": "Drawn, not converted"
+      "drawn": "Drawn by the app"
     }
   },
   "footer": {
@@ -167,6 +170,14 @@
       "here": "Entre Ríos",
       "rome": "Rome",
       "newYork": "New York"
+    },
+    "checks": {
+      "title": "What checks this site",
+      "note": "It runs on every push. The code is public.",
+      "lint": "Code rules, accessibility included",
+      "types": "Strict types: a missing translation doesn’t compile",
+      "unit": "The four languages match, key for key",
+      "e2e": "No page is wider than the screen, and switching language keeps your place"
     }
   }
 }

@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { otherWork } from "@/content/profile";
 import { projects } from "@/content/projects";
@@ -24,7 +25,10 @@ export async function ProjectIndex() {
             <div className="flex flex-wrap items-baseline gap-x-2">
               <h3 className="font-semibold">
                 <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
-                  <span className="highlight">{project.title[locale]}</span>
+                  {/* Same name on the case page: the title travels there. By language, so switching it doesn't move them. */}
+                  <ViewTransition name={`title-${locale}-${project.slug}`}>
+                    <span className="highlight">{project.title[locale]}</span>
+                  </ViewTransition>
                 </Link>
               </h3>
               <span className="text-sm text-ink-2">{project.client[locale]}</span>
@@ -37,18 +41,17 @@ export async function ProjectIndex() {
       </ul>
       <p className="mt-4 text-sm text-ink-2">{t("note")}</p>
 
-      <h3 id="also-built" data-spy="work:also" className="mt-14 text-ui font-medium text-ink-2">
+      <h3 id="also-built" data-spy="work:also" className="mt-14 font-semibold">
         {t("otherTitle")}
       </h3>
-      <ul aria-labelledby="also-built" className="mt-4 border-t border-rule">
+      <ul aria-labelledby="also-built" className="mt-3 border-t border-rule text-ui">
         {otherWork.map((work) => (
-          <li key={work.title.en} className="border-b border-rule py-4">
-            <div className="flex flex-wrap items-baseline gap-x-2">
+          <li key={work.title.en} className="border-b border-rule py-3">
+            <div className="flex items-baseline justify-between gap-x-4">
               <h4 className="font-medium">{work.title[locale]}</h4>
-              <span className="ml-auto text-sm text-ink-2 tabular-nums">{formatYears(work.period, common("present"))}</span>
+              <span className="shrink-0 text-sm text-ink-2 tabular-nums">{formatYears(work.period, common("present"))}</span>
             </div>
-            <p className="mt-1 text-ui text-ink-2">{work.body[locale]}</p>
-            <p className="mt-1.5 text-sm text-ink-2">{work.stack.join(", ")}</p>
+            <p className="mt-0.5 text-sm text-ink-2">{work.body[locale]}</p>
           </li>
         ))}
       </ul>

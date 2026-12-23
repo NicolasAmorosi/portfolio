@@ -21,15 +21,15 @@ const assignedCourses = [0, 2]; // the teacher viewer teaches these
 
 const viewers = [
   { key: "student", scope: "own", filter: "where: { studentId: me.id }" },
-  { key: "teacher", scope: "assigned", filter: "where: { courseId: { in: me.courseIds } }" },
+  { key: "teacher", scope: "own", filter: "where: { courseId: { in: me.courseIds } }" },
   { key: "secretary", scope: "all", filter: "where: {}" },
 ] as const;
 
 type Viewer = (typeof viewers)[number];
 
 function visible(viewer: Viewer, row: number, col: number): boolean {
-  if (viewer.scope === "own") return row === me;
-  if (viewer.scope === "assigned") return assignedCourses.includes(col);
+  if (viewer.key === "student") return row === me;
+  if (viewer.key === "teacher") return assignedCourses.includes(col);
   return true;
 }
 
@@ -82,7 +82,7 @@ export function ScopesFigure() {
             {students.map((letter, row) => (
               <tr key={letter}>
                 <th scope="row" className="pr-2 text-left text-sm font-normal whitespace-nowrap text-ink-2">
-                  {viewer.scope === "own" && row === me ? t("you") : t("studentRow", { letter })}
+                  {viewer.key === "student" && row === me ? t("you") : t("studentRow", { letter })}
                 </th>
                 {courses.map((course, col) => {
                   const shown = visible(viewer, row, col);

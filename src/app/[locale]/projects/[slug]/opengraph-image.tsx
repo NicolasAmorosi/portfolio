@@ -4,6 +4,8 @@ import { routing } from "@/i18n/routing";
 import { caseImage, ogSize } from "@/lib/og";
 import { site } from "@/lib/site";
 
+// Same as the home image: change this file when a title or its numbers change, so
+// the image URL changes too and social networks drop the old picture (last: 2026-12).
 export const size = ogSize;
 export const contentType = "image/png";
 export const alt = site.name;

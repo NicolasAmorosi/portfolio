@@ -19,20 +19,20 @@ export const roles: Role[] = [
     place: { en: "Entre Ríos, Argentina", es: "Entre Ríos, Argentina", it: "Entre Ríos, Argentina", pt: "Entre Ríos, Argentina" },
     points: {
       en: [
-        "Technical owner of VID, the research-protocol platform: audited the inherited codebase and traced 20 reported bugs to their root causes.",
-        "Leading the rewrite of the accounts-payable system from Progress 4GL (~53k lines) to a web stack on PostgreSQL.",
+        "Technical owner of the research-protocol platform: audited the inherited codebase and traced most of 20 reported bugs to their cause.",
+        "Responsible for rewriting the accounts-payable system, from Progress 4GL (~53k lines) to a web application on PostgreSQL.",
       ],
       es: [
-        "Responsable técnico de VID, la plataforma de protocolos de investigación: audité el código heredado y rastreé 20 bugs reportados hasta su causa raíz.",
-        "Lidero la reescritura del sistema de cuentas a pagar, de Progress 4GL (~53 mil líneas) a un stack web sobre PostgreSQL.",
+        "Responsable técnico de la plataforma de protocolos de investigación: audité el código heredado y rastreé hasta su causa la mayoría de los 20 bugs reportados.",
+        "A cargo de reescribir el sistema de cuentas a pagar, de Progress 4GL (~53 mil líneas) a una aplicación web sobre PostgreSQL.",
       ],
       it: [
-        "Responsabile tecnico di VID, la piattaforma per i protocolli di ricerca: ho sottoposto ad audit la codebase ereditata e ricondotto 20 bug segnalati alle loro cause radice.",
-        "Guido la riscrittura del sistema di contabilità fornitori da Progress 4GL (~53 mila righe) a uno stack web su PostgreSQL.",
+        "Responsabile tecnico della piattaforma per i protocolli di ricerca: ho fatto un audit della codebase ereditata e individuato la causa della maggior parte dei 20 bug segnalati.",
+        "Responsabile della riscrittura del sistema di contabilità fornitori, da Progress 4GL (~53 mila righe) a un’applicazione web su PostgreSQL.",
       ],
       pt: [
-        "Responsável técnico pelo VID, a plataforma de protocolos de pesquisa: auditei a base de código herdada e rastreei 20 bugs relatados até as causas raiz.",
-        "Lidero a reescrita do sistema de contas a pagar, de Progress 4GL (~53 mil linhas) para uma stack web sobre PostgreSQL.",
+        "Responsável técnico pela plataforma de protocolos de pesquisa: auditei a base de código herdada e rastreei até a causa a maioria dos 20 bugs relatados.",
+        "Responsável por reescrever o sistema de contas a pagar, de Progress 4GL (~53 mil linhas) para uma aplicação web sobre PostgreSQL.",
       ],
     },
   },
@@ -64,26 +64,26 @@ export const roles: Role[] = [
     points: {
       en: [
         "Led a team of three developers, plus two rotating, building the HR and admin platform of the Italian Adventist Church Union.",
-        "Built the radio station’s absence and on-air substitution system, and a video player for Raspberry Pi screens fed by an ffmpeg pipeline to S3.",
+        "Built the radio station’s absence and on-air substitution system, and worked on the video playlists for its Raspberry Pi screens.",
         "Ran production: Docker deploys on AWS EC2, CI/CD with GitHub Actions, encrypted database backups to S3 with 60-day retention.",
         "Started Libretto, which I continued as a freelancer.",
       ],
       es: [
-        "Lideré un equipo de tres desarrolladores, más dos rotativos, en la plataforma de RR. HH. y administración de la Unión Italiana de Iglesias Adventistas.",
-        "Construí el sistema de ausencias y reemplazos al aire de la radio, y un reproductor de video para pantallas con Raspberry Pi alimentado por un pipeline de ffmpeg a S3.",
+        "Lideré un equipo de tres desarrolladores, más dos rotativos, en la plataforma de RR. HH. y administración de la Unión Italiana de Iglesias Adventistas.",
+        "Construí el sistema de ausencias y reemplazos al aire de la radio, y trabajé en las playlists de video para sus pantallas con Raspberry Pi.",
         "Operé producción: deploys con Docker en AWS EC2, CI/CD con GitHub Actions, backups cifrados de bases de datos en S3 con retención de 60 días.",
         "Arranqué Libretto, que continué como freelance.",
       ],
       it: [
-        "Ho guidato un team di tre sviluppatori, più due a rotazione, nella realizzazione della piattaforma HR e amministrativa dell’Unione Italiana delle Chiese Cristiane Avventiste del 7° Giorno.",
-        "Ho realizzato il sistema per le assenze e le sostituzioni in onda della radio, e un player video per schermi con Raspberry Pi alimentato da una pipeline ffmpeg verso S3.",
+        "Ho guidato un team di tre sviluppatori, più due a rotazione, nella realizzazione della piattaforma HR e amministrativa dell’Unione Italiana delle Chiese Cristiane Avventiste del 7° Giorno.",
+        "Ho realizzato il sistema per le assenze e le sostituzioni in onda della radio, e ho lavorato alle playlist video per i suoi schermi con Raspberry Pi.",
         "Ho gestito la produzione: deploy Docker su AWS EC2, CI/CD con GitHub Actions, backup cifrati dei database su S3 con conservazione di 60 giorni.",
         "Ho avviato Libretto, che ho poi proseguito come freelance.",
       ],
       pt: [
         "Liderei uma equipe de três desenvolvedores, mais dois em rodízio, na construção da plataforma de RH e administração da União Italiana das Igrejas Adventistas.",
-        "Construí o sistema de ausências e substituições no ar da rádio, e um player de vídeo para telas com Raspberry Pi alimentado por um pipeline de ffmpeg para o S3.",
-        "Operei a produção: deploys com Docker no AWS EC2, CI/CD com GitHub Actions, backups criptografados de bancos de dados no S3 com retenção de 60 dias.",
+        "Construí o sistema de ausências e substituições no ar da rádio, e trabalhei nas playlists de vídeo para as suas telas com Raspberry Pi.",
+        "Operei a produção: deploys com Docker no EC2 da AWS, CI/CD com GitHub Actions, backups criptografados de bancos de dados no S3 com retenção de 60 dias.",
         "Comecei o Libretto, que continuei como freelancer.",
       ],
     },
@@ -99,11 +99,11 @@ export const roles: Role[] = [
         "A real-estate visit-scheduling SaaS: embeddable booking widget, WordPress plugin, Stripe subscriptions.",
       ],
       es: [
-        "Sistema de gestión para un laboratorio dental: co-desarrollé la versión 2023 y lideré su migración 2026 a Next.js.",
+        "Sistema de gestión para un laboratorio dental: codesarrollé la versión de 2023 y lideré su migración a Next.js en 2026.",
         "Un SaaS de agenda de visitas inmobiliarias: widget de reservas embebible, plugin de WordPress, suscripciones con Stripe.",
       ],
       it: [
-        "Gestionale per un laboratorio odontotecnico: ho co-sviluppato la versione del 2023 e guidato la sua migrazione a Next.js nel 2026.",
+        "Gestionale per un laboratorio odontotecnico: ho collaborato allo sviluppo della versione del 2023 e guidato la sua migrazione a Next.js nel 2026.",
         "Un SaaS per la pianificazione di visite immobiliari: widget di prenotazione incorporabile, plugin WordPress, abbonamenti Stripe.",
       ],
       pt: [
@@ -123,7 +123,7 @@ export const roles: Role[] = [
         "Built an internal tool to keep the university’s database organized, and started two new systems: an expense-reimbursement assistant and an early-warning system for students at risk of dropping out.",
       ],
       es: [
-        "Actualicé tres sistemas productivos a la última versión de Ruby on Rails.",
+        "Actualicé tres sistemas en producción a la última versión de Ruby on Rails.",
         "Construí una herramienta interna para mantener ordenada la base de datos de la universidad, y arranqué dos sistemas nuevos: un asistente de reintegros y un sistema de alerta temprana de deserción estudiantil.",
       ],
       it: [

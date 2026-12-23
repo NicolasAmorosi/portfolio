@@ -4,13 +4,14 @@ import { formatPeriod, formatYears } from "./dates";
 describe("dates", () => {
   it("formats open and closed periods per locale", () => {
     expect(formatPeriod({ from: "2025-01", to: "2026-08" }, "en", "present")).toBe("Jan 2025 – Aug 2026");
-    expect(formatPeriod({ from: "2026-08" }, "en", "present")).toBe("Aug 2026 – present");
+    expect(formatPeriod({ from: "2026-08" }, "en", "present")).toBe("Aug 2026\u00a0–\u00a0present");
     expect(formatPeriod({ from: "2026-03", to: "2026-03" }, "en", "present")).toBe("Mar 2026");
-    expect(formatPeriod({ from: "2026-08" }, "es", "hoy")).toMatch(/^ago 2026 – hoy$/);
+    expect(formatPeriod({ from: "2026-08" }, "es", "hoy")).toMatch(/^ago 2026\u00a0–\u00a0hoy$/);
+    expect(formatPeriod({ from: "2025-01", to: "2026-08" }, "pt", "atual")).toBe("jan. 2025 – ago. 2026");
   });
 
   it("collapses same-year ranges to one year", () => {
     expect(formatYears({ from: "2026-07", to: "2026-07" }, "present")).toBe("2026");
-    expect(formatYears({ from: "2023-10" }, "present")).toBe("2023 – present");
+    expect(formatYears({ from: "2023-10" }, "present")).toBe("2023\u00a0–\u00a0present");
   });
 });

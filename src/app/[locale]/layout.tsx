@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { routing } from "@/i18n/routing";
+import { ogLocales } from "@/lib/metadata";
 import { archivo, plexMono } from "@/lib/fonts";
 import { site } from "@/lib/site";
 import "../globals.css";
@@ -15,8 +16,6 @@ import "../globals.css";
 // client) only sets that HTML again, where React would otherwise create a
 // <script> it can't execute and log an error about it.
 const themeScript = `<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>`;
-
-const ogLocales = { en: "en_US", es: "es_AR", it: "it_IT", pt: "pt_BR" } as const;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

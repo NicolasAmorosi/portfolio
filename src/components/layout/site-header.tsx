@@ -10,9 +10,9 @@ export async function SiteHeader() {
   const t = await getTranslations("nav");
 
   return (
-    <header className="header-rule no-print sticky top-0 z-30 border-b border-transparent bg-paper/90 backdrop-blur-md">
+    <header className="header-rule no-print sticky top-0 [view-transition-name:site-header] z-30 border-b border-transparent bg-paper">
       <div className="shell">
-        <div className="column flex h-14 items-center justify-between gap-6 xl:max-w-[72.5rem] 2xl:max-w-[83rem]">
+        <div className="column flex h-14 items-center justify-between gap-2 min-[22.5rem]:gap-6 xl:max-w-[72.5rem] 2xl:max-w-[83rem]">
           <Link href="/" aria-label={t("home")} className="header-name font-semibold whitespace-nowrap">
             {site.name}
           </Link>

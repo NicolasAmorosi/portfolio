@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Nicolás Amorosi, ingeniero de software full-stack",
-    "description": "Ingeniero de software full-stack (TypeScript, Next.js, NestJS, PostgreSQL). Construyo y modernizo sistemas de gestión de punta a punta, desde la base de datos legacy hasta producción. Remoto desde Argentina; español, inglés, italiano.",
+    "description": "Ingeniero de software full-stack en Argentina, trabajo remoto. TypeScript, Next.js, NestJS, MySQL y PostgreSQL. Autor de Libretto, un sistema de registros académicos en producción en Florencia.",
     "jobTitle": "Ingeniero de software full-stack"
   },
   "nav": {
@@ -19,17 +19,20 @@
     "present": "hoy"
   },
   "hero": {
+    "photo": "Retrato de Nicolás Amorosi",
     "role": "Ingeniero de software full-stack, remoto desde Entre Ríos, Argentina",
-    "now": "Construyo el software con el que funcionan las organizaciones, desde la base de datos legacy hasta producción. Ahora mismo eso es <libretto>Libretto</libretto>, el sistema de registros académicos de una facultad de teología en Florencia, y <payables>la reescritura del sistema de cuentas a pagar de una universidad</payables>, escrito en Progress 4GL.",
-    "before": "Antes lideré el equipo de la <hr>plataforma de RR. HH. y administración</hr> de la Unión Italiana de Iglesias Adventistas, en Roma. También desarrollo <himnova>Himnova Live</himnova>, un software libre de proyección para iglesias.",
-    "status": "Disponible para un puesto remoto full-time o para trabajos por contrato. Trabajo en español, inglés e italiano.",
+    "now": "Construyo sistemas internos para organizaciones, sobre todo en TypeScript, y les paso los datos de los sistemas viejos. Mi proyecto principal es <libretto>Libretto</libretto>, el sistema de registros académicos de una facultad de teología en Florencia. En octubre de 2026 reemplazó a una aplicación que había crecido durante veinte años.",
+    "also": "También trabajo medio tiempo en la Universidad Adventista del Plata, en una plataforma de protocolos de investigación y en <payables>un sistema de cuentas a pagar que tiene que salir de Progress 4GL</payables>.",
+    "before": "Hasta agosto de 2026 trabajé en Roma, donde lideré el desarrollo de la <hr>plataforma de RR. HH. y administración</hr> de la Unión Italiana de Iglesias Adventistas. Por mi cuenta desarrollo <himnova>Himnova Live</himnova>, software libre de proyección para iglesias.",
+    "status": "Busco un puesto remoto a tiempo completo o trabajo por contrato. Trabajo en español, inglés e italiano, y tengo ciudadanía italiana.",
     "cv": "CV (PDF, en inglés)",
-    "note": "Las bases de datos viejas escriben mi nombre <bytes>NicolÃ¡s</bytes>. Arreglarlo, veinte años de registros a la vez, es parte del trabajo: <fix>así lo resolví para una facultad en Florencia</fix>."
+    "note": "<bytes>NicolÃ¡s</bytes> es como se ve mi nombre cuando un texto en UTF-8 se lee como Windows-1252. Las codificaciones mezcladas también fueron buena parte del trabajo de <fix>pasar la base vieja de la facultad a Libretto</fix>."
   },
   "work": {
     "title": "Trabajo seleccionado",
-    "note": "El código de mis clientes es privado, así que los casos muestran problemas, decisiones y resultados en lugar de código. La excepción es Himnova Live, que es de código abierto. Con gusto recorro cualquiera en una entrevista.",
-    "otherTitle": "También construí"
+    "note": "El código de mis clientes es privado, así que estas páginas cuentan el trabajo sin mostrarlo. Himnova Live es de código abierto. Puedo explicar cualquiera de ellos en una entrevista.",
+    "otherTitle": "También construí",
+    "otherNote": "Sistemas más chicos, algunos todavía en uso. La línea punteada es hoy."
   },
   "experience": {
     "title": "Experiencia",
@@ -44,9 +47,9 @@
   },
   "about": {
     "title": "Sobre mí",
-    "p1": "Estudié en la Universidad Adventista del Plata (Analista en Sistemas en 2022, Ingeniero en Sistemas en 2024) y ahí escribí mi primer código productivo, actualizando las aplicaciones Rails de la universidad.",
-    "p2": "En 2025 me mudé a Roma para encargarme de IT y desarrollo en HopeMedia Italia, el centro de medios de la Unión Italiana de Iglesias Adventistas. Desde agosto de 2026 trabajo en remoto desde Entre Ríos, Argentina, para clientes de Italia y Argentina. Tengo ciudadanía italiana.",
-    "p3": "Fuera del trabajo vuelo drones FPV y llevo un registro de reparaciones de cada uno, salgo a correr, mantengo un servidor en casa y estoy armando un rack con ESP32 que riega solo las plantas del balcón.",
+    "p1": "Estudié en la Universidad Adventista del Plata (Analista en Sistemas en 2022, Ingeniero en Sistemas en 2024) y ahí escribí mi primer código en producción, actualizando las aplicaciones Rails de la universidad.",
+    "p2": "En 2025 me mudé a Roma para encargarme de IT y desarrollo en HopeMedia Italia, el centro de medios de la Unión Italiana de Iglesias Adventistas. Desde agosto de 2026 trabajo en remoto desde Entre Ríos, Argentina, para organizaciones de Italia y Argentina.",
+    "p3": "Fuera del trabajo vuelo drones FPV y los reparo, salgo a correr y mantengo un servidor en casa. También estoy armando una estantería con un ESP32 para regar las plantas de un balcón.",
     "languages": "Idiomas"
   },
   "contact": {
@@ -55,7 +58,7 @@
     "copy": "Copiar email",
     "copied": "Copiado",
     "cv": "CV (PDF, en inglés)",
-    "hours": "Entre Ríos está en UTC−3 todo el año, así que mi jornada se superpone con la tarde europea y con todo el día laboral de la costa este de EE. UU."
+    "hours": "Entre Ríos está en UTC−3 todo el año: una o dos horas por delante de Nueva York, cuatro o cinco por detrás de Roma."
   },
   "case": {
     "back": "Todo el trabajo",
@@ -94,34 +97,34 @@
       "fffd": "{count, plural, one {# carácter de reemplazo. El control se niega a escribir.} other {# caracteres de reemplazo. El control se niega a escribir.}}",
       "silent": "Ningún carácter de reemplazo, pero falta un carácter",
       "invisible": "Carácter de control invisible {code}",
-      "caption": "Los mismos bytes por tres decodificadores. UTF-8 falla a la vista, latin1 falla en silencio, Windows-1252 acierta."
+      "caption": "Los mismos bytes por tres decodificadores. UTF-8 muestra un error, latin1 pierde el apóstrofo sin avisar y Windows-1252 lo lee bien."
     },
     "approval": {
-      "caption": "Se arma al enviar la solicitud, subiendo por la jerarquía. Cada paso guarda una foto de su aprobador, así una reorganización nunca reescribe aprobaciones pasadas.",
+      "caption": "Se arma al enviar la solicitud, subiendo por la jerarquía. Cada paso guarda quién era su aprobador en ese momento, así una reorganización nunca reescribe aprobaciones pasadas.",
       "requester": "Solicitud enviada",
       "level": "Nivel {level}",
       "approver": "Aprobador, nivel {level}",
       "final": "Aprobación final",
       "finalNote": "Quien tenga el permiso de aprobación final",
-      "snapshot": "Foto guardada",
+      "snapshot": "Aprobador registrado",
       "effect": "Reporte completado",
       "effectNote": "Las ausencias aprobadas se vuelven entradas del reporte mensual"
     },
     "archaeology": {
-      "caption": "De fuentes opacas a un mapa, y de ahí a una base nueva, sin tocar producción en ningún momento.",
+      "caption": "Cómo el código y el esquema viejos pasan a ser una base nueva. Nada se ejecuta en producción.",
       "read": "Leer",
       "move": "Mover",
-      "history": "Historia RCS",
+      "history": "Historial RCS",
       "historyNote": "1.789 archivos, 5.774 revisiones",
       "schema": "Esquemas .df",
       "schemaNote": "Tablas y campos reales",
       "sources": "Fuentes 4GL",
       "sourcesNote": "77 programas, ~53 mil líneas",
-      "map": "Mapa de tablas, programas e historia",
+      "map": "Mapa de tablas, programas e historial",
       "staging": "Staging",
-      "stagingNote": "Tablas legacy cargadas uno a uno",
+      "stagingNote": "Tablas legacy cargadas 1:1",
       "transform": "Transformar",
-      "transformNote": "SQL plano",
+      "transformNote": "SQL puro",
       "reconcile": "Conciliar",
       "reconcileNote": "Totales contrastados con el sistema viejo"
     },
@@ -132,10 +135,10 @@
       "main": "Proceso principal",
       "mainNote": "Dueño del estado y de SQLite; reenvía la última salida",
       "screen": "Ventana de proyección",
-      "screenNote": "Una función pura de la última salida",
+      "screenNote": "Muestra la última salida que recibió",
       "ipc": "Contrato IPC tipado",
       "pipeline": "Pipeline de diapositivas",
-      "drawn": "Se dibuja, no se convierte"
+      "drawn": "Las dibuja la app"
     }
   },
   "footer": {
@@ -167,6 +170,14 @@
       "here": "Entre Ríos",
       "rome": "Roma",
       "newYork": "Nueva York"
+    },
+    "checks": {
+      "title": "Qué controla este sitio",
+      "note": "Corre con cada push. El código es público.",
+      "lint": "Reglas de código, accesibilidad incluida",
+      "types": "Tipos estrictos: una traducción faltante no compila",
+      "unit": "Los cuatro idiomas coinciden, clave por clave",
+      "e2e": "Ninguna página es más ancha que la pantalla, y al cambiar de idioma no se pierde el lugar"
     }
   }
 }

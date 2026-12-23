@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/projects";
 import { CaseStudy } from "@/features/projects/case-study";
 import { routing } from "@/i18n/routing";
-import { alternatesFor } from "@/lib/metadata";
+import { alternatesFor, ogLocales } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/projects
     title: project.title[locale],
     description: project.summary[locale],
     alternates: alternatesFor(locale, `/projects/${slug}`),
-    openGraph: { type: "article", title: project.title[locale], description: project.summary[locale] },
+    openGraph: { type: "article", siteName: site.name, locale: ogLocales[locale], title: project.title[locale], description: project.summary[locale] },
   };
 }
 

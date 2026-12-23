@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
+import photo from "@/assets/nicolas-amorosi.jpg";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ScrollSpy, type RailItem, type Slide } from "@/components/ui/scroll-spy";
 import { Section } from "@/components/ui/section";
-import { roles } from "@/content/experience";
 import { projects } from "@/content/projects";
 import { Experience } from "@/features/experience/experience";
-import { TimelinePlate } from "@/features/experience/timeline-plate";
+import { timelineKeys, TimelinePlate } from "@/features/experience/timeline-plate";
 import { About } from "@/features/home/about";
+import { ChecksPlate } from "@/features/home/checks-plate";
 import { ClockPlate } from "@/features/home/clock-plate";
 import { Contact } from "@/features/home/contact";
-import { GlyphPlate } from "@/features/home/glyph-plate";
 import { Hero } from "@/features/home/hero";
+import { PortraitPlate } from "@/features/home/portrait";
 import { Principles } from "@/features/home/principles";
 import { StackList } from "@/features/home/stack-list";
 import { StackPlate } from "@/features/home/stack-plate";
+import { OtherWorkPlate } from "@/features/projects/other-work-plate";
 import { ProjectIndex } from "@/features/projects/project-index";
 import { ProjectPlate } from "@/features/projects/project-plate";
 import { routing } from "@/i18n/routing";
@@ -39,6 +41,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     "@type": "Person",
     name: site.name,
     url: site.url,
+    image: new URL(photo.src, site.url).href,
     email: `mailto:${site.email}`,
     jobTitle: t("meta.jobTitle"),
     nationality: "Italian",
@@ -60,15 +63,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     ...(["experience", "principles", "stack", "about", "contact"] as const).map((id) => ({ key: id, href: `#${id}`, label: t(`${id}.title`) })),
   ];
   const slides: Slide[] = [
-    { keys: ["intro"], node: <GlyphPlate /> },
+    { keys: ["intro"], node: <PortraitPlate /> },
     ...projects.map((project, i) => ({
       keys: i === 0 ? ["work", `work:${project.slug}`] : [`work:${project.slug}`],
       node: <ProjectPlate project={project} label={`/projects/${project.slug}`} />,
     })),
-    ...roles.map((_, i) => ({ keys: i === 0 ? ["experience", "experience:0"] : [`experience:${i}`], node: <TimelinePlate active={i} /> })),
-    { keys: ["experience:edu"], node: <TimelinePlate active="edu" /> },
+    { keys: ["work:also"], node: <OtherWorkPlate /> },
+    { keys: timelineKeys, node: <TimelinePlate /> },
+    { keys: ["principles"], node: <ChecksPlate /> },
     { keys: ["stack"], node: <StackPlate /> },
-    { keys: ["contact"], node: <ClockPlate /> },
+    { keys: ["about", "contact"], node: <ClockPlate /> },
   ];
 
   return (

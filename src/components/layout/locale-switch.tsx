@@ -20,8 +20,10 @@ let pending: Anchor | null = null;
 function captureAnchor(): Anchor | null {
   const main = document.getElementById("main");
   const headerBottom = document.querySelector("body > header")?.getBoundingClientRect().bottom ?? 0;
-  // 60% across lands in the content column on wide screens, not the sticky margin.
-  const hit = document.elementFromPoint(window.innerWidth * 0.6, headerBottom + 8);
+  // The middle of the reading column: beside it there is only the rail and the plate.
+  const column = main?.querySelector(".column")?.getBoundingClientRect();
+  const x = column ? column.left + column.width / 2 : window.innerWidth / 2;
+  const hit = document.elementFromPoint(x, headerBottom + 8);
   if (!main || !hit || !main.contains(hit) || hit === main) return null;
 
   const path: number[] = [];
@@ -66,7 +68,7 @@ export function LocaleSwitch({ label }: { label: string }) {
               pending = l === locale ? null : captureAnchor();
             }}
             aria-current={l === locale ? "true" : undefined}
-            className="grid h-9 min-w-8 place-items-center px-1 text-ink-2 uppercase transition-colors hover:text-ink aria-[current]:font-semibold aria-[current]:text-ink"
+            className="grid h-9 min-w-6 place-items-center px-0.5 min-[22.5rem]:min-w-8 min-[22.5rem]:px-1 text-ink-2 uppercase transition-colors hover:text-ink aria-[current]:font-semibold aria-[current]:text-ink"
           >
             {l}
           </Link>
