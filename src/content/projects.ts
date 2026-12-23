@@ -649,10 +649,10 @@ export const projects: Project[] = [
     client: { en: "Italian Adventist Church Union", es: "Unión Italiana de Iglesias Adventistas", it: "Unione Italiana delle Chiese Cristiane Avventiste del 7° Giorno", pt: "União Italiana das Igrejas Adventistas" },
     period: { from: "2025-06", to: "2026-08" },
     role: {
-      en: "Lead developer of a team of three, plus two rotating",
-      es: "Líder de un equipo de tres desarrolladores, más dos rotativos",
-      it: "Lead developer di un team di tre, più due a rotazione",
-      pt: "Desenvolvedor principal de uma equipe de três, mais dois em rodízio",
+      en: "Lead developer in a team of three, plus two rotating",
+      es: "Desarrollador principal en un equipo de tres, más dos rotativos",
+      it: "Lead developer in un team di tre, più due a rotazione",
+      pt: "Desenvolvedor principal em uma equipe de três, mais dois em rodízio",
     },
     summary: {
       en: "Monthly work reports, absences, medical expenses, travel and treasury for the staff and ministers of the Union, with approval chains and three languages.",
