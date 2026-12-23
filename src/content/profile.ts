@@ -79,16 +79,6 @@ export const otherWork: { title: Localized; body: Localized; period: Period }[] 
     period: { from: "2023-10" },
   },
   {
-    title: { en: "Real-estate visit scheduling", es: "Agenda de visitas inmobiliarias", it: "Pianificazione di visite immobiliari", pt: "Agendamento de visitas a imóveis" },
-    body: {
-      en: "A SaaS for agencies: embeddable booking widget, WordPress plugin and Stripe subscriptions",
-      es: "Un SaaS para inmobiliarias: widget de reservas embebible, plugin de WordPress y suscripciones con Stripe",
-      it: "Un SaaS per agenzie: widget di prenotazione incorporabile, plugin WordPress e abbonamenti Stripe",
-      pt: "Um SaaS para imobiliárias: widget de reservas incorporável, plugin WordPress e assinaturas com Stripe",
-    },
-    period: { from: "2025-09" },
-  },
-  {
     title: { en: "Radio staff absences", es: "Ausencias del personal de una radio", it: "Assenze del personale di una radio", pt: "Ausências da equipe de uma rádio" },
     body: {
       en: "Absences and on-air substitutions, with permissions an admin can edit, on Next.js and PostgreSQL",
@@ -117,5 +107,15 @@ export const otherWork: { title: Localized; body: Localized; period: Period }[] 
       pt: "Dump, compressão, verificação, envio criptografado e expiração em 60 dias, para bancos em Docker",
     },
     period: { from: "2026-07", to: "2026-07" },
+  },
+  {
+    title: { en: "Real-estate visit scheduling", es: "Agenda de visitas inmobiliarias", it: "Pianificazione di visite immobiliari", pt: "Agendamento de visitas a imóveis" },
+    body: {
+      en: "A SaaS for agencies: embeddable booking widget, WordPress plugin and Stripe subscriptions",
+      es: "Un SaaS para inmobiliarias: widget de reservas embebible, plugin de WordPress y suscripciones con Stripe",
+      it: "Un SaaS per agenzie: widget di prenotazione incorporabile, plugin WordPress e abbonamenti Stripe",
+      pt: "Um SaaS para imobiliárias: widget de reservas incorporável, plugin WordPress e assinaturas com Stripe",
+    },
+    period: { from: "2025-09", to: "2025-12" },
   },
 ];
