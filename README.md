@@ -4,7 +4,7 @@
 
 Personal site of Nicolás Amorosi, full-stack software engineer: **[nicolasamorosi.com](https://nicolasamorosi.com)**.
 
-![The home page on a wide screen: a section rail on the left, the intro in the middle and a blueprint plate of the á on the right](.github/assets/home-light.png)
+![The home page on a wide screen: a section rail on the left, the intro in the middle and a portrait with a blueprint title block on the right](.github/assets/home-light.png)
 
 ## The idea
 
@@ -22,7 +22,7 @@ itself under a highlighter stroke.
 ## What's inside
 
 - **Five case studies** (problem → constraints → what I built → the hard part → result),
-  each with its own figure, and a real screenshot for the open-source one. Two figures are
+  each with its own figure, and real screenshots for two of them. Two figures are
   interactive:
   - an **encoding decoder** that runs the same bytes through UTF-8, strict latin1 and
     Windows-1252 with the browser's own `TextDecoder`, showing why one fails loudly, one
@@ -33,10 +33,11 @@ itself under a highlighter stroke.
   ![The encoding decoder figure](.github/assets/encoding-figure.png)
 
 - **Wide screens use the sides.** A rail marks the section you're reading and a blueprint
-  plate follows the text: each project's screenshot or drawing with its numbers, the
-  experience timeline with the role in view, the stack as layers, three time zones on a
-  live clock. One small client component reads the scroll position; the plates are server
-  rendered.
+  plate follows the text: my photo next to the intro, a readable crop of each project's screenshot or a drawing of its
+  system, the experience timeline with the role in view, the checks this repo runs, the
+  stack as layers, three time zones on a live clock. On a case study the plate is the
+  system itself, and the part being read is highlighted. One small client component reads
+  the scroll position; the plates are server rendered.
 - **Four languages, typed content.** English at `/`, Spanish, Italian and Portuguese at
   `/es`, `/it` and `/pt`. Long-form content is typed data where every string is
   `Record<Locale, string>`, so a missing translation is a compile error; interface strings
@@ -55,8 +56,8 @@ itself under a highlighter stroke.
 |---|---|
 | Color | Ink `#13213C` on paper `#F1F2EF`; paper on ink `#0C1322` at night. A highlighter yellow `#F4D23C`, always *behind* ink, and blueprint blue `#21487F` for the plates on wide screens. |
 | Type | [Archivo](https://github.com/Omnibus-Type/Archivo) at its normal width; hierarchy from size and weight. IBM Plex Mono only for literal code and bytes. |
-| Layout | One reading column of 40rem; on wide screens a rail and a plate on either side. Work is a dated list of rows, not a grid of cards. Figures and screenshots step out of the column. |
-| Motion | One orchestrated moment (the decode), once per visit. Everything else answers an action. Respects `prefers-reduced-motion`. |
+| Layout | One reading column of 40rem; on wide screens a rail and a plate on either side. Work is a dated list of rows, not a grid of cards. On a case study the screenshot spans the text and the plate. |
+| Motion | One orchestrated moment (the decode), once per visit. Everything else answers an action: a project’s title travels from the list to its page and back. Respects `prefers-reduced-motion`. |
 
 ## Quality
 
