@@ -53,9 +53,8 @@ test("the timeline lights the role being read, and only that one", async ({ page
       const top = document.querySelector(`[data-spy="${k}"]`)!.getBoundingClientRect().top;
       window.scrollTo({ top: scrollY + top - innerHeight * 0.38, behavior: "instant" });
     }, key);
-    // One bar and one title block, both for the key being read.
-    const lit = page.locator(".slide[data-on] [data-lit]");
-    await expect(lit, key).toHaveCount(2);
-    for (const part of await lit.all()) expect((await part.getAttribute("data-lit-on"))!.split(" "), key).toContain(key);
+    // One bar and one title block for the key being read, and nothing else lit.
+    await expect(page.locator(`.slide[data-on] [data-lit][data-lit-on~="${key}"]`), key).toHaveCount(2);
+    await expect(page.locator(".slide[data-on] [data-lit]"), key).toHaveCount(2);
   }
 });
