@@ -63,25 +63,25 @@ export const roles: Role[] = [
     place: { en: "Rome, Italy", es: "Roma, Italia", it: "Roma, Italia", pt: "Roma, Itália" },
     points: {
       en: [
-        "Led a team of three developers, plus two rotating, building the HR and admin platform of the Italian Adventist Church Union.",
+        "Led a team of three developers, myself included, plus two rotating, building the HR and admin platform of the Italian Adventist Church Union.",
         "Built the radio station’s absence and on-air substitution system, and the video player for its Raspberry Pi screens.",
         "Ran production: Docker deploys on AWS EC2, CI/CD with GitHub Actions, encrypted database backups to S3 with 60-day retention.",
         "Started Libretto, which I continued as a freelancer.",
       ],
       es: [
-        "Lideré un equipo de tres desarrolladores, más dos rotativos, en la plataforma de RR. HH. y administración de la Unión Italiana de Iglesias Adventistas.",
+        "Lideré un equipo de tres desarrolladores, incluido yo, más dos rotativos, en la plataforma de RR. HH. y administración de la Unión Italiana de Iglesias Adventistas.",
         "Construí el sistema de ausencias y reemplazos al aire de la radio, y el reproductor de video para sus pantallas con Raspberry Pi.",
         "Operé producción: deploys con Docker en AWS EC2, CI/CD con GitHub Actions, backups cifrados de bases de datos en S3 con retención de 60 días.",
         "Arranqué Libretto, que continué como freelance.",
       ],
       it: [
-        "Ho guidato un team di tre sviluppatori, più due a rotazione, nella realizzazione della piattaforma HR e amministrativa dell’Unione Italiana delle Chiese Cristiane Avventiste del 7° Giorno.",
+        "Ho guidato un team di tre sviluppatori, me compreso, più due a rotazione, nella realizzazione della piattaforma HR e amministrativa dell’Unione Italiana delle Chiese Cristiane Avventiste del 7° Giorno.",
         "Ho realizzato il sistema per le assenze e le sostituzioni in onda della radio, e il player video per i suoi schermi con Raspberry Pi.",
         "Ho gestito la produzione: deploy Docker su AWS EC2, CI/CD con GitHub Actions, backup cifrati dei database su S3 con conservazione di 60 giorni.",
         "Ho avviato Libretto, che ho poi proseguito come freelance.",
       ],
       pt: [
-        "Liderei uma equipe de três desenvolvedores, mais dois em rodízio, na construção da plataforma de RH e administração da União Italiana das Igrejas Adventistas.",
+        "Liderei uma equipe de três desenvolvedores, contando comigo, mais dois em rodízio, na construção da plataforma de RH e administração da União Italiana das Igrejas Adventistas.",
         "Construí o sistema de ausências e substituições no ar da rádio, e o player de vídeo para as suas telas com Raspberry Pi.",
         "Operei a produção: deploys com Docker no EC2 da AWS, CI/CD com GitHub Actions, backups criptografados de bancos de dados no S3 com retenção de 60 dias.",
         "Comecei o Libretto, que continuei como freelancer.",
