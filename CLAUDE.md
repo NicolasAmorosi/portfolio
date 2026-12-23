@@ -24,7 +24,7 @@ Chat with Nicolás in Spanish; code, comments, commit messages and docs in Engli
   say so in the alt text.
 - Every user-facing string exists in `en`, `es`, `it` and `pt`. Long-form content is typed data in
   `src/content` (`Localized<T>` makes a missing translation a type error); interface strings
-  live in `src/i18n/messages/{en,es}.json` (keys type-checked against `en.json`).
+  live in `src/i18n/messages/{en,es,it,pt}.json` (keys type-checked against `en.json`).
 - **No em dashes (U+2014) in anything people read**: content, messages, metadata, docs and
   code comments. Don't swap in a spaced en dash or hyphen for the same pause; rewrite with a
   comma, colon, parentheses or two sentences. In Spanish this includes the raya around
@@ -41,8 +41,8 @@ Chat with Nicolás in Spanish; code, comments, commit messages and docs in Engli
 - **next-intl 4**: `en` at `/` (default), `es`, `it` and `pt` (Brazil) at `/es`, `/it`, `/pt`;
   locale detection on `/`.
 - Fully static: every page and Open Graph image is prerendered. Client components only for
-  real interactivity (name decode, theme toggle, locale switch, copy button, the two
-  interactive figures).
+  real interactivity (name decode, theme toggle, locale switch, copy button, scroll spy, the
+  live clock, the two interactive figures).
 
 ## Structure
 
@@ -72,28 +72,31 @@ repeated JSX becomes a primitive; Server Components by default.
   leerob.com, mitchellh.com, rsms.me/work, tonsky.me.
 - **Wide screens (xl+) use the sides** (`components/ui/scroll-spy.tsx`): a rail on the left
   marks the section and project being read, and a blueprint plate on the right shows what
-  the text is about: the á and its bytes, each project's screenshot or drawing with its
-  numbers, the experience timeline with the role in view, the stack as layers, three time
-  zones on a live clock. Elements opt in with `data-spy`; plates are composed in the route.
+  the text is about: the owner's photo with the á in its title block, a crop of each project's screenshot or its system
+  (`content/systems.ts`), the experience timeline with the role in view, this repo's checks,
+  the stack as layers, three time zones on a live clock. Case studies use the same frame: the
+  plate is the system and `data-lit-on` marks the part being read. Elements opt in with
+  `data-spy`; every one needs a plate (`e2e/rail.e2e.ts`), so the right side is never empty.
 - **Concept:** the name decodes from mojibake (`NicolÃ¡s` → `Nicolás`) once per visit, at
   heading size, and the note under the intro explains it and links the migration case study.
   It is the only thing that moves on its own; the rail and the plates answer the scroll
-  (lines plot themselves in), and `prefers-reduced-motion` turns that off.
+  (lines plot themselves in), and `prefers-reduced-motion` turns that off. Changing page, a
+  project's title travels between the list and its page (React `<ViewTransition>`).
 - **Color:** ink `#13213C` on paper `#F1F2EF` by day, paper on ink `#0C1322` by night, via
   `light-dark()` tokens; no `dark:` variants anywhere. Two accents: highlighter `#F4D23C`,
   always *behind* ink (never text on paper): the á, link and row hovers, the rail marker,
   selection, and inside figures and plates to point at what matters; and blueprint blue
   `#21487F` (`#172F57` at night) with light lines, only for the plates.
 - **Type:** Archivo at its normal width (no `wdth` axis loaded); hierarchy from size and
-  weight 600 only. IBM Plex Mono only for literal code and bytes. Scale 12 14 16 17 21 36.
+  weight 600 only. IBM Plex Mono only for literal code and bytes. Scale 12 14 16 17 21 36,
+  plus the name on the home page (two lines, 40 to 56px), the only thing larger.
 - **Layout:** one reading column of 40rem (`column` utility) inside the page gutter
-  (`shell`), small plain section labels, rules between list rows. Figures and screenshots
-  step out of the column on wide screens (`lg:-mx-32`, screenshots up to 60rem). The home
-  page on xl is rail · column · plate (8.5/38/21rem, 10/40/26rem on 2xl); header and footer
-  span the same frame. From 100rem the root font grows to 17px.
+  (`shell`), plain section titles at 21px, rules between list rows. Every page on xl is
+  rail · column · plate (8.5/38/21rem, 10/40/26rem on 2xl); header and footer span the same
+  frame, and a case study's screenshot spans column and plate. From 100rem the root font grows to 17px.
 - **Don't bring back** what reads as templated or AI-made: giant display type, cards, big
   stat numbers with tiny labels, pills, colored status dots or left borders, gradients,
-  content that fades in on scroll, buttons where a link will do, "X, not Y" headings.
+  content that fades in on scroll, buttons where a link will do (copy email is a `link` too), "X, not Y" headings.
 
 ## Quality bar
 
@@ -101,7 +104,7 @@ WCAG AA (palette checked: body text ≥ 6.5:1), keyboard reachable with visible 
 from 320px, Lighthouse ≥ 95 in every category, per-page metadata with hreflang, OG images,
 sitemap, robots, JSON-LD `Person`. Check visual changes in light, dark and at 375px.
 Guards: `src/content/no-em-dash.test.ts` (no U+2014 in any source text) and
-`e2e/pages.e2e.ts` (no horizontal overflow and a share image on every page, both locales).
+`e2e/pages.e2e.ts` (no horizontal overflow and a share image on every page and locale, at 320, 375, 1440 and 1920px).
 
 Before changing anything visual, read `.claude/knowledge/site-gotchas.md`.
 
